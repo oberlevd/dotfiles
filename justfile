@@ -47,4 +47,8 @@ lint-deadnix:
 
 lint: lint-statix lint-deadnix
 
-verify: fmt-check lint
+verify: fmt-check lint eval
+
+eval:
+    nix eval --raw .#nixosConfigurations.desktop.config.system.build.toplevel.drvPath
+    @echo
