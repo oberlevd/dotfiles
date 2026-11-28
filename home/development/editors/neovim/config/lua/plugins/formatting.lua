@@ -9,6 +9,14 @@ return {
         rust = { "rustfmt" },
         go = { "gofmt" },
       },
+      formatters = {
+        stylua = {
+          prepend_args = {
+            "--config-path",
+            vim.fn.expand("~/dotfiles/.stylua.toml"),
+          },
+        },
+      },
     },
   },
 }
