@@ -1,3 +1,5 @@
+stylua_config := justfile_directory() / ".stylua.toml"
+
 default:
     @just --list
 
@@ -29,13 +31,13 @@ fmt-nix:
     git ls-files -z -- '*.nix' ':!system/hardware-configuration.nix' | xargs -0 -r nixfmt
 
 fmt-lua:
-    git ls-files -z -- '*.lua' | xargs -0 -r stylua
+    git ls-files -z -- '*.lua' | xargs -0 -r stylua --config-path "{{stylua_config}}"
 
 fmt: fmt-nix fmt-lua
 
 fmt-check:
     git ls-files -z -- '*.nix' ':!system/hardware-configuration.nix' | xargs -0 -r nixfmt --check
-    git ls-files -z -- '*.lua' | xargs -0 -r stylua --check
+    git ls-files -z -- '*.lua' | xargs -0 -r stylua --config-path "{{stylua_config}}" --check
 
 lint-statix:
     git ls-files -z -- '*.nix' ':!system/hardware-configuration.nix' | xargs -0 -r -n 1 statix check
