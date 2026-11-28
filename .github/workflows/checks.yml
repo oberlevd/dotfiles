@@ -4,7 +4,19 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - ".editorconfig"
+      - "README*"
+      - "docs/**"
+      - "**/*.md"
+      - "LICENSE*"
+      - ".czrc"
+
   pull_request:
+    paths-ignore:
+      - ".editorconfig"
+      - "justfile"
+
   workflow_dispatch:
 
 permissions:
