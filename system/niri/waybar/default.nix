@@ -5,6 +5,8 @@ _:
     enable = true;
     systemd.enable = false;
 
+    style = builtins.readFile ./style.css;
+
     settings.mainBar = {
       layer = "top";
       position = "top";
@@ -67,44 +69,5 @@ _:
         spacing = 8;
       };
     };
-
-    style = ''
-      * {
-        font-family: "JetBrainsMono Nerd Font Mono";
-        font-size: 13px;
-        border: none;
-        border-radius: 0;
-        min-height: 0;
-      }
-
-      window#waybar {
-        background: #1e1e2e;
-        color: #cdd6f4;
-      }
-
-      #workspaces button {
-        padding: 0 10px;
-        color: #a6adc8;
-        background: transparent;
-      }
-
-      #workspaces button.active {
-        color: #1e1e2e;
-        background: #89b4fa;
-      }
-
-      #window {
-        padding: 0 12px;
-      }
-
-      #clock,
-      #cpu,
-      #memory,
-      #pulseaudio,
-      #network,
-      #tray {
-        padding: 0 10px;
-      }
-    '';
   };
 }
