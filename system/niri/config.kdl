@@ -39,6 +39,38 @@ prefer-no-csd
 
 screenshot-path "~/Pictures/Screenshots/%Y-%m-%d_%H-%M-%S.png"
 
+// Постоянные рабочие столы.
+workspace "web"
+workspace "code"
+workspace "notes"
+workspace "media"
+
+// Правила действуют при открытии новых окон.
+window-rule {
+    match app-id="(?i)^(firefox|org[.]mozilla[.]firefox|chromium|chromium-browser)$"
+    open-on-workspace "web"
+}
+
+window-rule {
+    match app-id="(?i)^(code|code-url-handler|com[.]visualstudio[.]code|Alacritty)$"
+    open-on-workspace "code"
+}
+
+window-rule {
+    match app-id="(?i)^(obsidian|md[.]obsidian[.]Obsidian)$"
+    open-on-workspace "notes"
+}
+
+window-rule {
+    match app-id="(?i)^(mpv|com[.]obsproject[.]Studio|obs)$"
+    open-on-workspace "media"
+}
+
+window-rule {
+    match app-id="(?i)^(com[.]gabm[.]satty|org[.]pulseaudio[.]pavucontrol)$"
+    open-floating true
+}
+
 binds {
     // Приложения
     Mod+Return { spawn "alacritty"; }
@@ -49,7 +81,10 @@ binds {
 
     // Буфер обмена и уведомления
     Mod+V { spawn "niri-clipboard"; }
+    Mod+Shift+V { spawn "niri-clipboard" "menu"; }
+    Mod+Ctrl+V { spawn "niri-clipboard" "toggle"; }
     Mod+Shift+N { spawn "makoctl" "dismiss" "-a"; }
+    Mod+Ctrl+N { spawn "makoctl" "mode" "-t" "do-not-disturb"; }
 
     // Закрытие окна
     Mod+Q { close-window; }
@@ -73,6 +108,17 @@ binds {
     Mod+Shift+Page_Up { move-column-to-workspace-up; }
     Mod+Shift+Page_Down { move-column-to-workspace-down; }
 
+    // Именованные рабочие столы.
+    Mod+1 { focus-workspace "web"; }
+    Mod+2 { focus-workspace "code"; }
+    Mod+3 { focus-workspace "notes"; }
+    Mod+4 { focus-workspace "media"; }
+
+    Mod+Shift+1 { move-column-to-workspace "web"; }
+    Mod+Shift+2 { move-column-to-workspace "code"; }
+    Mod+Shift+3 { move-column-to-workspace "notes"; }
+    Mod+Shift+4 { move-column-to-workspace "media"; }
+
     // Размер и положение
     Mod+R { switch-preset-column-width; }
     Mod+F { maximize-column; }
@@ -85,6 +131,7 @@ binds {
 
     // Скриншоты
     Print { screenshot; }
+    Mod+Shift+S { spawn "niri-screenshot-edit"; }
     Ctrl+Print { screenshot-screen; }
     Alt+Print { screenshot-window; }
 

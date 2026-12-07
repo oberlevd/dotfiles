@@ -6,6 +6,8 @@ _:
     ./notifications
     ./idle
     ./clipboard
+    ./wallpaper
+    ./screenshots
     ./services.nix
   ];
 
