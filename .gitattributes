@@ -2,6 +2,7 @@
 
 *.kdl   linguist-detectable=true
 *.toml  linguist-detectable=true
+*.conf  linguist-detectable=true
 
 .github         export-ignore
 .gitattributes  export-ignore
