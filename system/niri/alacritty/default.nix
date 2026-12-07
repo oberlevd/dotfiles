@@ -1,9 +1,21 @@
-{ pkgs, ... }:
+_:
 
 {
-  home.packages = [
-    pkgs.alacritty
-  ];
+  programs.alacritty = {
+    enable = true;
 
-  xdg.configFile."alacritty/alacritty.toml".source = ./alacritty.toml;
+    settings = {
+      font = {
+        normal.family = "JetBrainsMono Nerd Font Mono";
+        size = 12;
+      };
+
+      window.padding = {
+        x = 10;
+        y = 10;
+      };
+
+      scrolling.history = 10000;
+    };
+  };
 }
