@@ -2,6 +2,7 @@
 
 let
   runtimePath = lib.makeBinPath [
+    pkgs.bash
     pkgs.niri
     pkgs.swaylock
     pkgs.cliphist
@@ -36,21 +37,11 @@ let
 in
 {
   systemd.user.services = {
-    niri-waybar = mkNiriService
-      "Niri status bar"
-      "${pkgs.waybar}/bin/waybar";
+    niri-waybar = mkNiriService "Niri status bar" "${pkgs.waybar}/bin/waybar";
 
-    niri-mako = mkNiriService
-      "Niri notification daemon"
-      "${pkgs.mako}/bin/mako";
+    niri-mako = mkNiriService "Niri notification daemon" "${pkgs.mako}/bin/mako";
 
-    niri-polkit = mkNiriService
-      "Niri authentication agent"
-      "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1";
-
-    niri-idle = mkNiriService
-      "Niri idle manager"
-      "${pkgs.swayidle}/bin/swayidle -w";
+    niri-polkit = mkNiriService "Niri authentication agent" "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1";
 
     niri-clipboard-text = mkNiriService
       "Niri text clipboard history"
