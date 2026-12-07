@@ -5,7 +5,7 @@ _:
     ./waybar
     ./notifications
     ./idle
-    ./clipboard.nix
+    ./clipboard
     ./services.nix
   ];
 
