@@ -2,11 +2,11 @@ _:
 
 {
   imports = [
-    ./waybar.nix
+    ./waybar
     ./notifications.nix
-    ./polkit.nix
     ./idle.nix
     ./clipboard.nix
+    ./services.nix
   ];
 
   programs.alacritty = {
