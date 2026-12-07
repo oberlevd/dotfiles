@@ -3,7 +3,7 @@ _:
 {
   imports = [
     ./waybar
-    ./notifications.nix
+    ./notifications
     ./idle.nix
     ./clipboard.nix
     ./services.nix
