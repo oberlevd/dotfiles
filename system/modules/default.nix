@@ -11,5 +11,8 @@ _:
     ./printing.nix
     ./users.nix
     ./logging.nix
+    ./maintenance.nix
+    ./memory.nix
+    ./nh.nix
   ];
 }
