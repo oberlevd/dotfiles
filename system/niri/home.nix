@@ -4,7 +4,7 @@ _:
   imports = [
     ./waybar
     ./notifications
-    ./idle.nix
+    ./idle
     ./clipboard.nix
     ./services.nix
   ];
