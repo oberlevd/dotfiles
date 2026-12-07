@@ -1,9 +1,12 @@
-{ pkgs, ... }:
+_:
 
 {
-  home.packages = [
-    pkgs.fuzzel
-  ];
+  programs.fuzzel = {
+    enable = true;
 
-  xdg.configFile."fuzzel/fuzzel.ini".source = ./fuzzel.ini;
+    settings.main = {
+      font = "JetBrainsMono Nerd Font Mono:size=12";
+      terminal = "alacritty";
+    };
+  };
 }
