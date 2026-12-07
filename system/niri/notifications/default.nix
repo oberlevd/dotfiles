@@ -21,6 +21,10 @@
       anchor = "top-right";
       default-timeout = 5000;
 
+      "mode=do-not-disturb" = {
+        invisible = 1;
+      };
+
       "urgency=critical" = {
         default-timeout = 0;
       };

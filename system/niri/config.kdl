@@ -84,6 +84,7 @@ binds {
     Mod+Shift+V { spawn "niri-clipboard" "menu"; }
     Mod+Ctrl+V { spawn "niri-clipboard" "toggle"; }
     Mod+Shift+N { spawn "makoctl" "dismiss" "-a"; }
+    Mod+Ctrl+N { spawn "makoctl" "mode" "-t" "do-not-disturb"; }
 
     // Закрытие окна
     Mod+Q { close-window; }
