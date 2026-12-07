@@ -47,8 +47,12 @@ lint-deadnix:
 
 lint: lint-statix lint-deadnix
 
-verify: fmt-check lint eval
+verify: fmt-check lint eval test-niri
 
 eval:
     nix eval --raw .#nixosConfigurations.desktop.config.system.build.toplevel.drvPath
     @echo
+
+# Behavior tests without a Wayland session.
+test-niri:
+    python3 -m unittest discover -s tests -p '*_test.py'

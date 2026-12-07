@@ -43,6 +43,7 @@
           stylua
           statix
           deadnix
+          python3
         ];
       };
     };

@@ -30,7 +30,7 @@ _:
       ];
 
       "niri/workspaces" = {
-        format = "{index}";
+        format = "{value}";
       };
 
       "niri/window" = {
